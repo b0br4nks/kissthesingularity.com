@@ -1,0 +1,155 @@
+:root {
+  --paper: #f9f8f5;
+  --ink: #141413;
+  --soft: #5c5b55;
+  --line: #d9d7cf;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #141413;
+    --ink: #ffffff;
+    --soft: #a9a79f;
+    --line: #383733;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Instrument Sans", system-ui, sans-serif;
+  font-size: 1.125rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+.top {
+  padding: 1.5rem clamp(1.5rem, 4vw, 3.5rem);
+  font-family: "Marcellus", Georgia, serif;
+  font-size: 1.25rem;
+}
+
+.stage {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(2.5rem, 6vw, 6.5rem);
+  padding: 1rem clamp(1.5rem, 6vw, 7rem) 6.5rem;
+}
+
+.mark {
+  justify-self: end;
+  width: auto;
+  height: min(58vh, 36rem);
+  max-width: 100%;
+  fill: var(--ink);
+  overflow: visible;
+}
+
+.half {
+  animation: meet 450ms cubic-bezier(0.5, 0, 0.3, 1) 250ms backwards;
+}
+
+.half--upper {
+  --from: -110px;
+}
+
+.half--lower {
+  --from: 110px;
+}
+
+@keyframes meet {
+  from {
+    opacity: 0;
+    transform: translateY(var(--from));
+  }
+}
+
+.copy {
+  max-width: 29rem;
+}
+
+.title {
+  margin: 0;
+  font-family: "Marcellus", Georgia, serif;
+  font-size: clamp(2.25rem, 4.2vw, 3.75rem);
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+.text {
+  margin: 1.75rem 0 0;
+  color: var(--soft);
+}
+
+.text--name {
+  margin-top: 0.75rem;
+}
+
+.text strong {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.note {
+  margin: 2.5rem 0 0;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+  color: var(--soft);
+}
+
+.note--next {
+  margin-top: 1.25rem;
+}
+
+.note__label {
+  display: block;
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.note a {
+  color: inherit;
+  text-underline-offset: 0.2em;
+}
+
+.note a:hover {
+  color: var(--ink);
+}
+
+a:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 4px;
+}
+
+@media (max-width: 760px) {
+  .stage {
+    grid-template-columns: 1fr;
+    align-content: center;
+    gap: 2.75rem;
+    padding-bottom: 3.5rem;
+  }
+
+  .mark {
+    justify-self: start;
+    height: 34vh;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .half {
+    animation: none;
+  }
+}
