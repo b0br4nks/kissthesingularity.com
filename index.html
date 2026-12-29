@@ -23,9 +23,24 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500&family=Marcellus&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <script>
+    // Runs before first paint: saved choice first, system setting otherwise.
+    (function () {
+      var saved = null;
+      try { saved = localStorage.getItem("theme"); } catch (e) {}
+      var dark = saved ? saved === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+      document.documentElement.dataset.theme = dark ? "dark" : "light";
+    })();
+  </script>
 </head>
 <body>
-  <header class="top">Kiss The Singularity</header>
+  <header class="top">
+    Kiss The Singularity
+    <button class="theme" type="button" aria-label="Switch to dark mode">
+      <svg class="theme__sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      <svg class="theme__moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+    </button>
+  </header>
   <main class="stage">
     <!-- The mark is split in two halves that travel towards each other and touch. -->
     <svg class="mark" viewBox="0 0 780 1000" role="img" aria-label="Kiss The Singularity mark">
@@ -42,8 +57,38 @@
       <p class="text">The AI era has started, with or without us.</p>
       <p class="text text--name"><strong>Kiss The Singularity</strong> chose to build in it.</p>
       <p class="note"><span class="note__label">In the works</span>Several products across several industries. Currently at work on one for law firms.</p>
-      <p class="note note--next"><span class="note__label">Co-founders</span>Audric Vernet, <a href="https://noamzeitoun.dev">Noam Zeitoun</a></p>
+      <p class="note note--next"><span class="note__label">Co-founders</span><a href="https://audricvernet.dev/">Audric Vernet</a>, <a href="https://noamzeitoun.dev">Noam Zeitoun</a></p>
     </div>
   </main>
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var button = document.querySelector(".theme");
+      var system = matchMedia("(prefers-color-scheme: dark)");
+
+      function apply(theme) {
+        root.dataset.theme = theme;
+        button.setAttribute("aria-label", theme === "dark" ? "Switch to light mode" : "Switch to dark mode");
+        document.querySelectorAll('meta[name="theme-color"]').forEach(function (meta) {
+          meta.content = theme === "dark" ? "#141413" : "#f9f8f5";
+        });
+      }
+
+      apply(root.dataset.theme);
+
+      button.addEventListener("click", function () {
+        var theme = root.dataset.theme === "dark" ? "light" : "dark";
+        apply(theme);
+        try { localStorage.setItem("theme", theme); } catch (e) {}
+      });
+
+      // Follow the system until the visitor has made a choice.
+      system.addEventListener("change", function (event) {
+        var saved = null;
+        try { saved = localStorage.getItem("theme"); } catch (e) {}
+        if (!saved) apply(event.matches ? "dark" : "light");
+      });
+    })();
+  </script>
 </body>
 </html>
