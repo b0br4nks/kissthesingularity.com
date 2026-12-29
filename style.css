@@ -14,17 +14,6 @@
   color-scheme: dark;
 }
 
-/* Without JavaScript, follow the system setting. */
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme]) {
-    --paper: #141413;
-    --ink: #ffffff;
-    --soft: #a9a79f;
-    --line: #383733;
-    color-scheme: dark;
-  }
-}
-
 * {
   box-sizing: border-box;
 }

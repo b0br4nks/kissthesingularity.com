@@ -15,21 +15,19 @@
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#f9f8f5" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#141413" media="(prefers-color-scheme: dark)">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#f9f8f5">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500&family=Marcellus&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <script>
-    // Runs before first paint: saved choice first, system setting otherwise.
+    // Runs before first paint: light by default, dark only if the visitor chose it.
     (function () {
       var saved = null;
       try { saved = localStorage.getItem("theme"); } catch (e) {}
-      var dark = saved ? saved === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
-      document.documentElement.dataset.theme = dark ? "dark" : "light";
+      document.documentElement.dataset.theme = saved === "dark" ? "dark" : "light";
     })();
   </script>
 </head>
@@ -64,14 +62,11 @@
     (function () {
       var root = document.documentElement;
       var button = document.querySelector(".theme");
-      var system = matchMedia("(prefers-color-scheme: dark)");
 
       function apply(theme) {
         root.dataset.theme = theme;
         button.setAttribute("aria-label", theme === "dark" ? "Switch to light mode" : "Switch to dark mode");
-        document.querySelectorAll('meta[name="theme-color"]').forEach(function (meta) {
-          meta.content = theme === "dark" ? "#141413" : "#f9f8f5";
-        });
+        document.querySelector('meta[name="theme-color"]').content = theme === "dark" ? "#141413" : "#f9f8f5";
       }
 
       apply(root.dataset.theme);
@@ -80,13 +75,6 @@
         var theme = root.dataset.theme === "dark" ? "light" : "dark";
         apply(theme);
         try { localStorage.setItem("theme", theme); } catch (e) {}
-      });
-
-      // Follow the system until the visitor has made a choice.
-      system.addEventListener("change", function (event) {
-        var saved = null;
-        try { saved = localStorage.getItem("theme"); } catch (e) {}
-        if (!saved) apply(event.matches ? "dark" : "light");
       });
     })();
   </script>
